@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+/* Edufied brand colors, sampled from the Edufied logo petals and wordmark. */
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Nunito", "Inter", system-ui, sans-serif;
+  --color-indigo: #515ba7;
+  --color-blue: #1c9bd6;
+  --color-magenta: #c03f98;
+  --color-coral: #f36b57;
+  --color-yellow: #ffc517;
+  --color-sky: #8cd6eb;
+  --color-ink: #393939;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white font-sans text-ink antialiased;
+}
