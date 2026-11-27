@@ -34,10 +34,12 @@ jobs:
           RECAPTCHA_SECRET: ${{ secrets.RECAPTCHA_SECRET_KEY || secrets.RECAPTCHA_SECRET }}
           CONTACT_FROM: ${{ vars.CONTACT_FROM || 'noreply@edufied.com' }}
           CONTACT_TO: ${{ vars.CONTACT_TO || 'support@edufied.com' }}
+          RECAPTCHA_MIN_SCORE: ${{ vars.RECAPTCHA_MIN_SCORE || '0.5' }}
         run: |
           node -e '
             const c = { sendgridApiKey: process.env.SENDGRID_API_KEY, recaptchaSecret: process.env.RECAPTCHA_SECRET,
-                        from: process.env.CONTACT_FROM, to: process.env.CONTACT_TO };
+                        from: process.env.CONTACT_FROM, to: process.env.CONTACT_TO,
+                        recaptchaMinScore: process.env.RECAPTCHA_MIN_SCORE };
             const missing = Object.entries(c).filter(([, v]) => !v).map(([k]) => k);
             if (missing.length) console.log("::warning::Contact form not fully configured, missing: " + missing.join(", "));
             require("fs").writeFileSync("dist/api/config.json", JSON.stringify(c));

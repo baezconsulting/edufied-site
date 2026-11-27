@@ -224,7 +224,7 @@ export const founders = [
   },
 ]
 
-// Contact form: posts to /api/contact.js (Node on SmarterASP), which checks reCAPTCHA
+// Contact form: posts to /api/contact.js (Node on SmarterASP), which checks reCAPTCHA v3
 // and sends through SendGrid. The reCAPTCHA *site* key is public; it comes from the
 // RECAPTCHA_SITE_KEY repo variable at build time. Without it the form shows
 // "not connected yet".

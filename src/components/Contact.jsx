@@ -1,18 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { cta, recaptchaSiteKey, contactEndpoint } from '../site.js'
 
 const field =
   'w-full rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-white placeholder:text-white/60 focus:border-white focus:outline-none'
 
-// Loads Google reCAPTCHA v2 (the visible "I'm not a robot" checkbox) once.
+// Loads Google reCAPTCHA v3 (invisible, score-based) once.
 function loadRecaptcha() {
-  if (window.grecaptcha?.render) return Promise.resolve(window.grecaptcha)
   if (!window.__recaptchaPromise) {
     window.__recaptchaPromise = new Promise((resolve, reject) => {
-      window.__onRecaptchaLoad = () => resolve(window.grecaptcha)
       const s = document.createElement('script')
-      s.src = 'https://www.google.com/recaptcha/api.js?onload=__onRecaptchaLoad&render=explicit'
+      s.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(recaptchaSiteKey)}`
       s.async = true
+      s.onload = () => window.grecaptcha.ready(() => resolve(window.grecaptcha))
       s.onerror = reject
       document.head.appendChild(s)
     })
@@ -23,22 +22,10 @@ function loadRecaptcha() {
 export default function Contact({ interest = 'EDIS' }) {
   const [status, setStatus] = useState('idle')
   const [error, setError] = useState('')
-  const box = useRef(null)
-  const widget = useRef(null)
 
+  // Load early so v3 can observe the visit before the form is sent.
   useEffect(() => {
-    if (!recaptchaSiteKey || !box.current) return
-    let cancelled = false
-    loadRecaptcha()
-      .then((g) => {
-        if (!cancelled && widget.current === null) {
-          widget.current = g.render(box.current, { sitekey: recaptchaSiteKey, theme: 'dark' })
-        }
-      })
-      .catch(() => setError('The reCAPTCHA could not load. Please refresh the page.'))
-    return () => {
-      cancelled = true
-    }
+    if (recaptchaSiteKey) loadRecaptcha().catch(() => {})
   }, [])
 
   async function handleSubmit(e) {
@@ -48,16 +35,15 @@ export default function Contact({ interest = 'EDIS' }) {
       setStatus('unconnected')
       return
     }
-    const token = widget.current !== null ? window.grecaptcha.getResponse(widget.current) : ''
-    if (!token) {
-      setError('Please check the “I’m not a robot” box.')
-      return
-    }
 
     const form = e.currentTarget
     const data = Object.fromEntries(new FormData(form))
     setStatus('sending')
     try {
+      const g = await loadRecaptcha().catch(() => {
+        throw new Error('Security check could not load. Please refresh the page and try again.')
+      })
+      const token = await g.execute(recaptchaSiteKey, { action: 'contact' })
       const res = await fetch(contactEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -70,8 +56,6 @@ export default function Contact({ interest = 'EDIS' }) {
     } catch (err) {
       setStatus('idle')
       setError(err.message)
-    } finally {
-      if (widget.current !== null) window.grecaptcha.reset(widget.current)
     }
   }
 
@@ -116,8 +100,6 @@ export default function Contact({ interest = 'EDIS' }) {
             Leave this empty
             <input name="company_website" tabIndex={-1} autoComplete="off" />
           </label>
-
-          <div ref={box} className="min-h-[78px] sm:col-span-2" />
 
           <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
             <button

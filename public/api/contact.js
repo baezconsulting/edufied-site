@@ -5,7 +5,8 @@
 // Settings come from config.json beside this file. The deploy workflow writes it from
 // GitHub secrets/variables; it is never committed, and web.config blocks downloading it.
 //   sendgridApiKey   SendGrid API key (Mail Send permission only)
-//   recaptchaSecret  Google reCAPTCHA v2 secret key
+//   recaptchaSecret  Google reCAPTCHA v3 secret key
+//   recaptchaMinScore optional, 0.0-1.0 (default 0.5); lower scores are rejected
 //   from             verified SendGrid sender, e.g. "Edufied Website <noreply@edufied.com>"
 //   to               recipient(s), comma-separated
 
@@ -40,13 +41,15 @@ function postJson(url, payload, headers) {
   })
 }
 
-async function verifyRecaptcha(secret, token, ip) {
+// reCAPTCHA v3: valid token, our action, and a score at or above the cutoff.
+async function verifyRecaptcha(secret, token, ip, minScore) {
   const form = new URLSearchParams({ secret, response: token, remoteip: ip || '' }).toString()
   const res = await postJson('https://www.google.com/recaptcha/api/siteverify', form, {
     'Content-Type': 'application/x-www-form-urlencoded',
   })
   try {
-    return JSON.parse(res.body).success === true
+    const r = JSON.parse(res.body)
+    return r.success === true && r.action === 'contact' && typeof r.score === 'number' && r.score >= minScore
   } catch {
     return false
   }
@@ -96,8 +99,12 @@ http
 
       const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim()
       try {
-        if (!(await verifyRecaptcha(cfg.recaptchaSecret, String(f.recaptchaToken || ''), ip))) {
-          return send(res, 400, { ok: false, error: 'Please complete the reCAPTCHA.' })
+        const minScore = Number.isFinite(Number(cfg.recaptchaMinScore)) ? Number(cfg.recaptchaMinScore) : 0.5
+        if (!(await verifyRecaptcha(cfg.recaptchaSecret, String(f.recaptchaToken || ''), ip, minScore))) {
+          return send(res, 400, {
+            ok: false,
+            error: 'We couldn’t verify your submission. Please try again, or email us at support@edufied.com.',
+          })
         }
 
         const to = String(cfg.to)
