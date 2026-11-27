@@ -1,31 +1,77 @@
-import { useState } from 'react'
-import { cta, formspreeId } from '../site.js'
+import { useEffect, useRef, useState } from 'react'
+import { cta, recaptchaSiteKey, contactEndpoint } from '../site.js'
 
 const field =
   'w-full rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-white placeholder:text-white/60 focus:border-white focus:outline-none'
 
+// Loads Google reCAPTCHA v2 (the visible "I'm not a robot" checkbox) once.
+function loadRecaptcha() {
+  if (window.grecaptcha?.render) return Promise.resolve(window.grecaptcha)
+  if (!window.__recaptchaPromise) {
+    window.__recaptchaPromise = new Promise((resolve, reject) => {
+      window.__onRecaptchaLoad = () => resolve(window.grecaptcha)
+      const s = document.createElement('script')
+      s.src = 'https://www.google.com/recaptcha/api.js?onload=__onRecaptchaLoad&render=explicit'
+      s.async = true
+      s.onerror = reject
+      document.head.appendChild(s)
+    })
+  }
+  return window.__recaptchaPromise
+}
+
 export default function Contact({ interest = 'EDIS' }) {
   const [status, setStatus] = useState('idle')
+  const [error, setError] = useState('')
+  const box = useRef(null)
+  const widget = useRef(null)
+
+  useEffect(() => {
+    if (!recaptchaSiteKey || !box.current) return
+    let cancelled = false
+    loadRecaptcha()
+      .then((g) => {
+        if (!cancelled && widget.current === null) {
+          widget.current = g.render(box.current, { sitekey: recaptchaSiteKey, theme: 'dark' })
+        }
+      })
+      .catch(() => setError('The reCAPTCHA could not load. Please refresh the page.'))
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   async function handleSubmit(e) {
     e.preventDefault()
-    if (!formspreeId) {
+    setError('')
+    if (!recaptchaSiteKey) {
       setStatus('unconnected')
       return
     }
+    const token = widget.current !== null ? window.grecaptcha.getResponse(widget.current) : ''
+    if (!token) {
+      setError('Please check the “I’m not a robot” box.')
+      return
+    }
+
     const form = e.currentTarget
+    const data = Object.fromEntries(new FormData(form))
     setStatus('sending')
     try {
-      const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
+      const res = await fetch(contactEndpoint, {
         method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...data, recaptchaToken: token }),
       })
-      if (!res.ok) throw new Error('Request failed')
+      const json = await res.json().catch(() => ({}))
+      if (!res.ok || !json.ok) throw new Error(json.error || 'Something went wrong. Please try again.')
       form.reset()
       setStatus('sent')
-    } catch {
-      setStatus('error')
+    } catch (err) {
+      setStatus('idle')
+      setError(err.message)
+    } finally {
+      if (widget.current !== null) window.grecaptcha.reset(widget.current)
     }
   }
 
@@ -40,15 +86,15 @@ export default function Contact({ interest = 'EDIS' }) {
         <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
           <label className="flex flex-col gap-1.5 text-sm font-semibold">
             Name
-            <input name="name" required autoComplete="name" className={field} />
+            <input name="name" required maxLength={120} autoComplete="name" className={field} />
           </label>
           <label className="flex flex-col gap-1.5 text-sm font-semibold">
             Email
-            <input name="email" type="email" required autoComplete="email" className={field} />
+            <input name="email" type="email" required maxLength={200} autoComplete="email" className={field} />
           </label>
           <label className="flex flex-col gap-1.5 text-sm font-semibold sm:col-span-2">
             District or organization
-            <input name="organization" autoComplete="organization" className={field} />
+            <input name="organization" maxLength={200} autoComplete="organization" className={field} />
           </label>
           <label className="flex flex-col gap-1.5 text-sm font-semibold sm:col-span-2">
             Interested in
@@ -61,8 +107,17 @@ export default function Contact({ interest = 'EDIS' }) {
           </label>
           <label className="flex flex-col gap-1.5 text-sm font-semibold sm:col-span-2">
             Message
-            <textarea name="message" rows="4" className={field} />
+            <textarea name="message" rows="4" maxLength={5000} className={field} />
           </label>
+
+          {/* Honeypot: hidden from people, bots tend to fill it. */}
+          <label aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+            Leave this empty
+            <input name="company_website" tabIndex={-1} autoComplete="off" />
+          </label>
+
+          <div ref={box} className="min-h-[78px] sm:col-span-2" />
+
           <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
             <button
               type="submit"
@@ -73,8 +128,8 @@ export default function Contact({ interest = 'EDIS' }) {
             </button>
             <p role="status" className="text-sm text-[#e1e3f4]">
               {status === 'sent' && 'Thanks! We’ll be in touch soon.'}
-              {status === 'error' && 'Something went wrong. Please try again.'}
               {status === 'unconnected' && 'This form isn’t connected yet.'}
+              {error}
             </p>
           </div>
         </form>

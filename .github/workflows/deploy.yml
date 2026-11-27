@@ -24,7 +24,24 @@ jobs:
 
       - run: npm run build
         env:
-          VITE_FORMSPREE_ID: ${{ secrets.VITE_FORMSPREE_ID }}
+          VITE_RECAPTCHA_SITE_KEY: ${{ vars.RECAPTCHA_SITE_KEY }}
+
+      # Server-only settings for the contact form (api/contact.js). Written into the build,
+      # never committed; api/web.config blocks downloading it.
+      - name: Write contact form config
+        env:
+          SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
+          RECAPTCHA_SECRET: ${{ secrets.RECAPTCHA_SECRET_KEY }}
+          CONTACT_FROM: ${{ vars.CONTACT_FROM }}
+          CONTACT_TO: ${{ vars.CONTACT_TO }}
+        run: |
+          node -e '
+            const c = { sendgridApiKey: process.env.SENDGRID_API_KEY, recaptchaSecret: process.env.RECAPTCHA_SECRET,
+                        from: process.env.CONTACT_FROM, to: process.env.CONTACT_TO };
+            const missing = Object.entries(c).filter(([, v]) => !v).map(([k]) => k);
+            if (missing.length) console.log("::warning::Contact form not fully configured, missing: " + missing.join(", "));
+            require("fs").writeFileSync("dist/api/config.json", JSON.stringify(c));
+          '
 
       # lftp handles IIS FTPS (SmarterASP) data connections reliably.
       - name: Install lftp
