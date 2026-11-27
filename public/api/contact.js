@@ -65,7 +65,45 @@ function send(res, status, obj) {
 }
 
 http
-  .createServer((req, res) => {
+  .createServer(async (req, res) => {
+    // TEMPORARY diagnostics: GET /api/contact.js?diag=1 checks outbound HTTPS to Google and
+    // SendGrid (SendGrid call is read-only: lists the key's permission scopes). Sends no email
+    // and returns only status codes and timings. Remove once the form is confirmed working.
+    if (req.method === 'GET' && /[?&]diag=1\b/.test(req.url || '')) {
+      const cfg = loadConfig()
+      const probe = async (fn) => {
+        const t = Date.now()
+        try {
+          const r = await fn()
+          return { status: r.status, ms: Date.now() - t }
+        } catch (e) {
+          return { error: String(e && e.message), ms: Date.now() - t }
+        }
+      }
+      const getJson = (url, headers) =>
+        new Promise((resolve, reject) => {
+          const r = https.request(url, { method: 'GET', headers, timeout: 15000 }, (rs) => {
+            rs.resume()
+            rs.on('end', () => resolve({ status: rs.statusCode }))
+          })
+          r.on('timeout', () => r.destroy(new Error('timeout')))
+          r.on('error', reject)
+          r.end()
+        })
+      return send(res, 200, {
+        node: process.version,
+        configKeys: Object.keys(cfg).filter((k) => cfg[k]),
+        google: await probe(() =>
+          postJson('https://www.google.com/recaptcha/api/siteverify', 'secret=x&response=x', {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          }),
+        ),
+        sendgrid: await probe(() =>
+          getJson('https://api.sendgrid.com/v3/scopes', { Authorization: `Bearer ${cfg.sendgridApiKey || ''}` }),
+        ),
+      })
+    }
+
     if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Method not allowed' })
 
     let raw = ''

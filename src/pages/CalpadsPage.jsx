@@ -118,16 +118,7 @@ export default function CalpadsPage() {
             </ol>
           </div>
 
-          <div className="mt-16 rounded-3xl bg-sand p-8">
-            <h2 className="font-serif text-3xl font-medium">{calpads.fieldsTitle}</h2>
-            <ul className="mt-5 grid gap-x-8 sm:grid-cols-2">
-              {calpads.fields.map((f) => (
-                <li key={f} className="border-b border-[#ddd5c6] py-3 text-[17px] font-medium">
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <p className="mt-16 max-w-4xl font-serif text-2xl leading-snug sm:text-3xl">{calpads.scope}</p>
         </div>
       </section>
 

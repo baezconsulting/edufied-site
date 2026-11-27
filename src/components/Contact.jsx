@@ -19,6 +19,14 @@ function loadRecaptcha() {
   return window.__recaptchaPromise
 }
 
+// Rejects if a step takes too long, so the form never hangs on "Sending…".
+function withTimeout(promise, ms, message) {
+  let t
+  return Promise.race([promise, new Promise((_, reject) => (t = setTimeout(() => reject(new Error(message)), ms)))]).finally(
+    () => clearTimeout(t),
+  )
+}
+
 export default function Contact({ interest = 'EDIS' }) {
   const [status, setStatus] = useState('idle')
   const [error, setError] = useState('')
@@ -40,15 +48,29 @@ export default function Contact({ interest = 'EDIS' }) {
     const data = Object.fromEntries(new FormData(form))
     setStatus('sending')
     try {
-      const g = await loadRecaptcha().catch(() => {
-        throw new Error('Security check could not load. Please refresh the page and try again.')
+      const verifyFailed =
+        'The security check didn’t respond (reCAPTCHA). Please try again, or email us at support@edufied.com.'
+      const g = await withTimeout(loadRecaptcha(), 10000, verifyFailed).catch(() => {
+        throw new Error(verifyFailed)
       })
-      const token = await g.execute(recaptchaSiteKey, { action: 'contact' })
+      const token = await withTimeout(Promise.resolve(g.execute(recaptchaSiteKey, { action: 'contact' })), 10000, verifyFailed).catch(
+        () => {
+          throw new Error(verifyFailed)
+        },
+      )
+      if (!token) throw new Error(verifyFailed)
+      const ctrl = new AbortController()
+      const abort = setTimeout(() => ctrl.abort(), 25000)
       const res = await fetch(contactEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ ...data, recaptchaToken: token }),
+        signal: ctrl.signal,
       })
+        .catch(() => {
+          throw new Error('The server didn’t respond. Please try again, or email us at support@edufied.com.')
+        })
+        .finally(() => clearTimeout(abort))
       const json = await res.json().catch(() => ({}))
       if (!res.ok || !json.ok) throw new Error(json.error || 'Something went wrong. Please try again.')
       form.reset()

@@ -137,13 +137,7 @@ export const calpads = {
       },
     ],
   },
-  fieldsTitle: 'Data we help clean',
-  fields: [
-    'Student Birth Date and Student Initial US School Enrollment Date',
-    'Student Birth Country Code',
-    'Enrollment Exit Date and Student School Completion Status Code',
-    'Reporting LEA, School of Attendance and School of Course Delivery',
-  ],
+  scope: 'We help clean most of the data in your Student Information System that needs to be reported to the state.',
   previewTitle: 'See your data quality at a glance',
   previewNote: 'Product preview with illustrative data.',
   features: [
