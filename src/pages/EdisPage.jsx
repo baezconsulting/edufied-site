@@ -1,0 +1,82 @@
+import { edis } from '../site.js'
+import Video from '../components/Video.jsx'
+
+export default function EdisPage() {
+  return (
+    <>
+      <section className="bg-[#eaf5fb] px-6 pt-14 pb-20 lg:pt-16">
+        <div className="mx-auto max-w-6xl">
+          <a href="/#products" className="text-sm font-semibold text-blue-dark hover:underline">
+            ← All products
+          </a>
+          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <img src="/edis-mark.svg" alt="" className="h-12 w-auto" />
+            <span className="text-sm font-bold tracking-[0.14em] text-blue-dark uppercase">EDIS</span>
+            <span className="rounded-full bg-blue px-4 py-1.5 text-sm font-semibold text-white">{edis.label}</span>
+          </div>
+          <h1 className="mt-6 max-w-4xl font-serif text-5xl leading-[1.05] font-medium tracking-tight sm:text-6xl">
+            {edis.title}
+          </h1>
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#4a5560] sm:text-xl">{edis.body}</p>
+          <p className="mt-6 max-w-3xl rounded-2xl border border-[#c9e3f0] bg-white/70 px-5 py-4 leading-relaxed">
+            {edis.announcement}
+          </p>
+
+          <div id="video" className="mt-12 scroll-mt-28">
+            <Video id={edis.videoId} title="EDIS 2-minute explainer video" />
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 py-20 lg:py-24">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="font-serif text-4xl font-medium tracking-tight sm:text-5xl">{edis.howItWorks}</h2>
+          <div className="mt-6 space-y-16 lg:space-y-20">
+            {edis.features.map((f, i) => (
+              <article key={f.title} className="grid items-center gap-10 lg:grid-cols-2">
+                <div className={i % 2 ? 'lg:order-2' : ''}>
+                  <p className="font-serif text-lg text-blue-dark">{String(i + 1).padStart(2, '0')}</p>
+                  <h3 className="mt-2 font-serif text-3xl font-medium sm:text-4xl">{f.title}</h3>
+                  <p className="mt-4 text-lg leading-relaxed text-muted">{f.body}</p>
+                </div>
+                <img src={f.image} alt={`${f.title} illustration`} loading="lazy" className="mx-auto w-full max-w-lg" />
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-sand px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="rounded-3xl border-t-8 border-blue bg-white p-8 sm:p-10">
+            <h2 className="font-serif text-3xl font-medium">{edis.feature.title}</h2>
+            <p className="mt-3 max-w-3xl text-lg leading-relaxed text-muted">{edis.feature.body}</p>
+          </div>
+
+          <h2 className="mt-16 font-serif text-3xl font-medium sm:text-4xl">{edis.standardsTitle}</h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {edis.standards.map((s) => (
+              <div key={s.title} className="rounded-3xl bg-white p-7">
+                <h3 className="font-serif text-2xl font-medium">{s.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted">{s.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 py-20">
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="font-serif text-4xl font-medium tracking-tight sm:text-5xl">{edis.closingTitle}</h2>
+          <p className="mt-6 text-lg leading-relaxed text-muted">{edis.closing}</p>
+          <a
+            href="#contact"
+            className="mt-8 inline-block rounded-full bg-indigo px-8 py-4 font-semibold text-white transition-colors hover:bg-indigo-dark"
+          >
+            Request a demo
+          </a>
+        </div>
+      </section>
+    </>
+  )
+}

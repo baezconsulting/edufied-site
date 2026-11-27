@@ -46,7 +46,7 @@ export default function Hero() {
             Request a demo
           </a>
           <a
-            href="#edis"
+            href="/edis/#video"
             className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-7 py-4 font-semibold transition-colors hover:border-indigo"
           >
             <svg viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5 text-indigo" aria-hidden="true">

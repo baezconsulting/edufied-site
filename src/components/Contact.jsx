@@ -4,7 +4,7 @@ import { cta, formspreeId } from '../site.js'
 const field =
   'w-full rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-white placeholder:text-white/60 focus:border-white focus:outline-none'
 
-export default function Contact() {
+export default function Contact({ interest = 'EDIS' }) {
   const [status, setStatus] = useState('idle')
 
   async function handleSubmit(e) {
@@ -52,7 +52,7 @@ export default function Contact() {
           </label>
           <label className="flex flex-col gap-1.5 text-sm font-semibold sm:col-span-2">
             Interested in
-            <select name="interest" className={`${field} [&>option]:text-ink`} defaultValue="EDIS">
+            <select name="interest" className={`${field} [&>option]:text-ink`} defaultValue={interest}>
               <option>EDIS</option>
               <option>CALPADS Rules Validation Tool</option>
               <option>Veda</option>

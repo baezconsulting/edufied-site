@@ -5,8 +5,11 @@ const lineColors = ['border-sky', 'border-yellow', 'border-coral']
 
 export default function Veda() {
   return (
-    <section id="veda" className="bg-navy px-6 py-20 text-[#e8e9ef] lg:py-24">
+    <section id="veda" className="bg-navy px-6 pt-14 pb-20 text-[#e8e9ef] lg:pt-16 lg:pb-24">
       <div className="mx-auto max-w-6xl">
+        <a href="/#products" className="mb-8 inline-block text-sm font-semibold text-sky hover:underline">
+          ← All products
+        </a>
         <div className="flex flex-wrap items-baseline justify-between gap-4">
           <div className="flex items-baseline gap-4">
             <p className="text-3xl font-bold tracking-tight text-white">
@@ -19,9 +22,9 @@ export default function Veda() {
           </p>
         </div>
 
-        <h2 className="mt-8 max-w-4xl font-serif text-4xl leading-[1.06] font-medium text-white sm:text-5xl lg:text-6xl">
+        <h1 className="mt-8 max-w-4xl font-serif text-4xl leading-[1.06] font-medium text-white sm:text-5xl lg:text-6xl">
           {veda.title} <em className="text-sky">{veda.titleAccent}</em>
-        </h2>
+        </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#c3c6d4]">{veda.body}</p>
 
         <div className="mt-14 grid gap-8 border-t border-[#424862] pt-10 md:grid-cols-3">

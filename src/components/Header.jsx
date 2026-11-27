@@ -1,9 +1,9 @@
 import { useState } from 'react'
 
 const links = [
-  { href: '#products', label: 'Products' },
-  { href: '#services', label: 'Services' },
-  { href: '#team', label: 'Our Team' },
+  { href: '/#products', label: 'Products' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#team', label: 'Our Team' },
   { href: '#contact', label: 'Contact Us' },
 ]
 
@@ -13,7 +13,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-cream/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
-        <a href="#top" onClick={() => setOpen(false)}>
+        <a href="/" onClick={() => setOpen(false)}>
           <img src="/edufied-logo.png" alt="Edufied" className="h-10 w-auto" />
         </a>
 

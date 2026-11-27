@@ -16,6 +16,39 @@ export const edis = {
   body: 'Edis helps K12 teams achieve their mission of helping students succeed by giving them the data insights and the tools to productively take action - all in one place.',
   videoId: 'RQhWavpFGEA', // "Watch our 2-min explainer video" from edis.io
   pillars: ['Data Integration', 'Data Warehousing', 'Analytics Engine', 'Apps Ecosystem', 'Flipped Data'],
+  // "Here's how it works" from the edis.io landing page, with its illustrations.
+  howItWorks: 'Here’s how it works',
+  features: [
+    {
+      title: 'Data Integration',
+      image: '/edis/data_integration.png',
+      body: 'Edis automatically integrates and cleans raw data points from systems and files - including for customizations. Which takes the burden of data integration away from already saturated technology departments.',
+    },
+    {
+      title: 'Data Warehousing',
+      image: '/edis/data_warehousing.png',
+      body: 'Edis organizes the integrated clean data in a longitudinal operational data store (ODS) that’s exclusively dedicated to each customer unleashing powerful historical analysis capabilities while ensuring maximum security and privacy.',
+    },
+    {
+      title: 'Analytics Engine',
+      image: '/edis/analytics.png',
+      body: 'Edis has a data analytics engine that aggregates data points at any level of the organization, slices information by student sub-groups, performs correlations, and tracks historical progress - allowing teams to visualize data like never before.',
+    },
+    {
+      title: 'Apps Ecosystem',
+      image: '/edis/apps.png',
+      body: 'Edis also offers an ecosystem of data-driven apps that talk to each other: from interventions, to forms, student profiles, and dashboards teams can productively work together knowing that they’re on the same page while saving time in training and PD.',
+    },
+    {
+      title: 'Flipped Data',
+      image: '/edis/flipped_data.png',
+      body: 'Edis has an innovative mechanism to deliver data visualization objects to different teams on a regular basis which means that busy users are not required to choose between spending time using data vs spending time teaching and coaching students - with Edis, data goes to the user.',
+    },
+  ],
+  standardsTitle: 'Built with the highest standards in mind',
+  closingTitle: 'Produce more with your data',
+  closing:
+    'Less data work. More productivity. More collaboration. More instructional time. Less training. Teams using Edis love having all the apps to do productive data work - all in one place. Connect with us to see if Edis is the data solution you’ve been looking for.',
   feature: {
     title: 'Balanced Classroom Generator',
     body: 'Generate balanced class rosters using custom indicators: discipline, test scores, quizzes, 504 plans, IEPs, reading levels.',
