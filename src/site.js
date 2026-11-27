@@ -11,7 +11,8 @@ export const hero = {
 export const edis = {
   label: 'Our newest product',
   announcement:
-    'As of July 31, 2026, EDIS is part of Edufied, and we’re proud to add it to our product lineup.',
+    'Edufied previously offered EDIS through a reseller agreement. As of July 31, 2026, Edufied has acquired EDIS and now owns it, and we’re proud to make it part of our product lineup.',
+  announcementShort: 'Formerly offered through a reseller agreement, EDIS is now owned by Edufied as of July 31, 2026.',
   title: 'The ultimate data solution for productive K12 teams',
   body: 'Edis helps K12 teams achieve their mission of helping students succeed by giving them the data insights and the tools to productively take action - all in one place.',
   videoId: 'RQhWavpFGEA', // "Watch our 2-min explainer video" from edis.io

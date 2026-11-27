@@ -28,7 +28,7 @@ export default function ProductCards() {
             </div>
             <p className="text-lg leading-snug font-semibold">{edis.title}</p>
             <p className="leading-relaxed text-muted">{edis.body}</p>
-            <p className="rounded-2xl bg-[#eaf5fb] px-4 py-3 text-sm leading-relaxed text-[#24485c]">{edis.announcement}</p>
+            <p className="rounded-2xl bg-[#eaf5fb] px-4 py-3 text-sm leading-relaxed text-[#24485c]">{edis.announcementShort}</p>
             <LearnMore href="/edis/" className="text-blue-dark" />
           </article>
 
