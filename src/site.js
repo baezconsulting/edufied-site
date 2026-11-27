@@ -183,16 +183,16 @@ export const veda = {
 
 export const services = {
   intro:
-    'With Edufied’s wide range of services, we are committed to helping you leverage the Ed-Fi standard and achieve excellence in education.',
+    'With Edufied’s wide range of services, we help K-12 school districts get the most out of their data and achieve excellence in education, whether or not they use Ed-Fi.',
   items: [
     'State Reporting – Data Validation & Visualization',
-    'Ed-Fi Managed Services',
+    'Custom Reporting',
     'Data Out Strategies',
     'Project-based Engagements',
-    'Custom Reporting',
-    'General Ed-Fi Consulting',
+    'Data Consulting',
     'Sustainability Planning',
     'Training',
+    'Ed-Fi Managed Services',
   ],
 }
 
