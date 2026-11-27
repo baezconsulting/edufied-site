@@ -1,4 +1,4 @@
-import { edis, calpads, veda } from '../site.js'
+import { edis, calpads, veda, balanced } from '../site.js'
 
 const cardBase = 'flex flex-col gap-4 rounded-3xl bg-white p-8 border-t-8 transition-shadow hover:shadow-lg'
 
@@ -19,7 +19,7 @@ export default function ProductCards() {
           Our goal is to empower our clients with the tools and expertise they need
         </h2>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
           <article className={`${cardBase} border-blue`}>
             <div className="flex flex-wrap items-center gap-3">
               <img src="/edis-mark.svg" alt="" className="h-10 w-auto" />
@@ -37,6 +37,14 @@ export default function ProductCards() {
             <h3 className="font-serif text-3xl leading-tight font-medium">{calpads.title}</h3>
             <p className="leading-relaxed text-muted">{calpads.body}</p>
             <LearnMore href="/calpads/" className="text-coral-dark" />
+          </article>
+
+          <article className={`${cardBase} border-yellow`}>
+            <p className="text-xs font-bold tracking-[0.14em] text-[#7a5a00] uppercase">{balanced.label}</p>
+            <h3 className="font-serif text-3xl leading-tight font-medium">{balanced.title}</h3>
+            <p className="leading-relaxed text-muted">{balanced.body}</p>
+            <p className="rounded-2xl bg-[#fff6d9] px-4 py-3 text-sm leading-relaxed text-[#5c5030]">Powered by the EDIS integration engine, so no manual roster uploads.</p>
+            <LearnMore href="/balanced-classrooms/" className="text-[#7a5a00]" />
           </article>
 
           <article className={`${cardBase} border-magenta`}>

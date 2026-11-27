@@ -49,10 +49,8 @@ export const edis = {
   closingTitle: 'Produce more with your data',
   closing:
     'Less data work. More productivity. More collaboration. More instructional time. Less training. Teams using Edis love having all the apps to do productive data work - all in one place. Connect with us to see if Edis is the data solution you’ve been looking for.',
-  feature: {
-    title: 'Balanced Classroom Generator',
-    body: 'Generate balanced class rosters using custom indicators: discipline, test scores, quizzes, 504 plans, IEPs, reading levels.',
-  },
+  videoPoster: '/edis/hero.png',
+  videoCaption: 'Watch our 2-min explainer video',
   standards: [
     {
       title: 'Secure & Private',
@@ -69,10 +67,92 @@ export const edis = {
   ],
 }
 
+export const balanced = {
+  label: 'Classroom placement',
+  title: 'Balanced Classroom Generator',
+  short: 'Generate balanced class rosters using the indicators that matter to your school.',
+  body: 'Generate balanced class rosters using custom indicators: discipline, test scores, quizzes, 504 plans, IEPs, reading levels, and more.',
+  whatTitle: 'What is a balanced classroom?',
+  what: 'A balanced classroom gets a fair share of every group of students. Each class has a similar mix of academic levels, and students who need extra support, such as students with IEPs, 504 plans or discipline referrals, are spread evenly instead of landing in one teacher’s room.',
+  example: {
+    title: 'Example: 3rd grade, 72 students, 3 classrooms',
+    note: 'Illustrative example. Numbers are made up.',
+    columns: ['Avg. reading score', 'Students with IEPs', 'Students with 504 plans', 'Students with discipline referrals'],
+    before: {
+      label: 'Before: rosters built by hand',
+      rows: [
+        { name: 'Room A', values: [412, 6, 1, 7] },
+        { name: 'Room B', values: [455, 1, 4, 2] },
+        { name: 'Room C', values: [431, 2, 0, 3] },
+      ],
+    },
+    after: {
+      label: 'After: Balanced Classroom Generator',
+      rows: [
+        { name: 'Room A', values: [433, 3, 2, 4] },
+        { name: 'Room B', values: [432, 3, 2, 4] },
+        { name: 'Room C', values: [433, 3, 1, 4] },
+      ],
+    },
+  },
+  poweredTitle: 'A standalone product, powered by EDIS',
+  powered:
+    'Even though the Balanced Classroom Generator is a standalone product, it’s fueled by the power of the EDIS integration engine. Student data flows in automatically from your existing systems, which eliminates the need for teachers and administrators to manually upload rosters.',
+}
+
 export const calpads = {
   label: 'California',
   title: 'CALPADS Rules Validation Tool',
   body: 'Helps California school districts proactively catch data errors daily, before CALPADS submission, to smooth submissions and reduce turnaround time.',
+  exampleTitle: 'Example: an exit record that would fail CALPADS',
+  exampleNote: 'Illustrative student record. No real student data.',
+  example: {
+    rule: 'SENR0225',
+    ruleText:
+      'If Student Exit Category equals E230 and School Completion Status Code equals 250; or if Student Exit Category equals T260; then Student Age must be greater than or equal to 18 on the Exit Date.',
+    record: [
+      ['Student', 'Student A'],
+      ['Student Birth Date', '09/14/2007'],
+      ['Student Exit Category', 'E230'],
+      ['School Completion Status Code', '250'],
+      ['Enrollment Exit Date', '06/05/2025'],
+      ['Age on Exit Date', '17'],
+    ],
+    steps: [
+      {
+        title: 'The record',
+        body: 'Student A’s exit record uses Exit Category E230 and Completion Status 250, but the student is 17 on the exit date.',
+      },
+      {
+        title: 'The rule',
+        body: 'CALPADS rule SENR0225 requires students with that exit combination to be at least 18 on the exit date, so this record would fail on submission.',
+      },
+      {
+        title: 'Caught the same day',
+        body: 'The tool runs the rules every day and flags the record right away, with the exact student and fields involved, weeks before the submission window.',
+      },
+      {
+        title: 'Fixed before submission',
+        body: 'Your team corrects the record in the student information system, and the next daily run confirms it’s resolved.',
+      },
+    ],
+  },
+  fieldsTitle: 'Data we help clean',
+  fields: [
+    'Student Birth Date and Student Initial US School Enrollment Date',
+    'Student Birth Country Code',
+    'Enrollment Exit Date and Student School Completion Status Code',
+    'Reporting LEA, School of Attendance and School of Course Delivery',
+  ],
+  previewTitle: 'See your data quality at a glance',
+  previewNote: 'Product preview with illustrative data.',
+  features: [
+    { title: 'Overview', body: 'Total errors, warnings and the change since the last run, in one executive view.' },
+    { title: 'Trend analysis', body: 'Errors and warnings over time, by day, week, month or semester, and by rule.' },
+    { title: 'Deep dive', body: 'Open any rule to see the exact records behind each error.' },
+    { title: 'Time to resolution', body: 'How long errors take to clear, so you can see where to focus.' },
+    { title: 'Export', body: 'Share results as CSV or PDF.' },
+  ],
 }
 
 export const veda = {

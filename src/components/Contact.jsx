@@ -102,6 +102,7 @@ export default function Contact({ interest = 'EDIS' }) {
               <option>EDIS</option>
               <option>CALPADS Rules Validation Tool</option>
               <option>Veda</option>
+              <option>Balanced Classroom Generator</option>
               <option>Services</option>
             </select>
           </label>

@@ -1,4 +1,4 @@
-import { edis } from '../site.js'
+import { edis, balanced } from '../site.js'
 import Video from '../components/Video.jsx'
 
 export default function EdisPage() {
@@ -14,16 +14,30 @@ export default function EdisPage() {
             <span className="text-sm font-bold tracking-[0.14em] text-blue-dark uppercase">EDIS</span>
             <span className="rounded-full bg-blue px-4 py-1.5 text-sm font-semibold text-white">{edis.label}</span>
           </div>
-          <h1 className="mt-6 max-w-4xl font-serif text-5xl leading-[1.05] font-medium tracking-tight sm:text-6xl">
-            {edis.title}
-          </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#4a5560] sm:text-xl">{edis.body}</p>
-          <p className="mt-6 max-w-3xl rounded-2xl border border-[#c9e3f0] bg-white/70 px-5 py-4 leading-relaxed">
-            {edis.announcement}
-          </p>
-
-          <div id="video" className="mt-12 scroll-mt-28">
-            <Video id={edis.videoId} title="EDIS 2-minute explainer video" />
+          <div className="mt-6 grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+            <div>
+              <h1 className="font-serif text-4xl leading-[1.05] font-medium tracking-tight sm:text-5xl lg:text-6xl">
+                {edis.title}
+              </h1>
+              <p className="mt-6 text-lg leading-relaxed text-[#4a5560]">{edis.body}</p>
+              <p className="mt-6 rounded-2xl border border-[#c9e3f0] bg-white/70 px-5 py-4 leading-relaxed">
+                {edis.announcement}
+              </p>
+              <a
+                href="#contact"
+                className="mt-8 inline-block rounded-full bg-indigo px-7 py-4 font-semibold text-white transition-colors hover:bg-indigo-dark"
+              >
+                Request a demo
+              </a>
+            </div>
+            <div id="video" className="mx-auto w-full max-w-xl scroll-mt-28">
+              <Video
+                id={edis.videoId}
+                title="EDIS 2-minute explainer video"
+                poster={edis.videoPoster}
+                caption={edis.videoCaption}
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -48,10 +62,15 @@ export default function EdisPage() {
 
       <section className="bg-sand px-6 py-20">
         <div className="mx-auto max-w-6xl">
-          <div className="rounded-3xl border-t-8 border-blue bg-white p-8 sm:p-10">
-            <h2 className="font-serif text-3xl font-medium">{edis.feature.title}</h2>
-            <p className="mt-3 max-w-3xl text-lg leading-relaxed text-muted">{edis.feature.body}</p>
-          </div>
+          <a
+            href="/balanced-classrooms/"
+            className="group block rounded-3xl border-t-8 border-yellow bg-white p-8 transition-shadow hover:shadow-lg sm:p-10"
+          >
+            <p className="text-sm font-bold tracking-[0.14em] text-[#7a5a00] uppercase">Powered by EDIS</p>
+            <h2 className="mt-3 font-serif text-3xl font-medium">{balanced.title}</h2>
+            <p className="mt-3 max-w-3xl text-lg leading-relaxed text-muted">{balanced.short}</p>
+            <span className="mt-4 inline-block font-semibold text-[#7a5a00] group-hover:underline">Learn more →</span>
+          </a>
 
           <h2 className="mt-16 font-serif text-3xl font-medium sm:text-4xl">{edis.standardsTitle}</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">

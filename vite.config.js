@@ -14,6 +14,7 @@ export default defineConfig({
         edis: resolve(__dirname, 'edis/index.html'),
         calpads: resolve(__dirname, 'calpads/index.html'),
         veda: resolve(__dirname, 'veda/index.html'),
+        balanced: resolve(__dirname, 'balanced-classrooms/index.html'),
       },
     },
   },
