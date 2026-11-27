@@ -3,14 +3,22 @@
 /* Edufied brand colors, sampled from the Edufied logo petals and wordmark. */
 @theme {
   --font-sans: "Inter", system-ui, sans-serif;
-  --font-display: "Nunito", "Inter", system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
   --color-indigo: #515ba7;
+  --color-indigo-dark: #3f4890;
   --color-blue: #1c9bd6;
+  --color-blue-dark: #0f5f86;
   --color-magenta: #c03f98;
   --color-coral: #f36b57;
+  --color-coral-dark: #a8331f;
   --color-yellow: #ffc517;
   --color-sky: #8cd6eb;
   --color-ink: #393939;
+  --color-cream: #fbf8f3;
+  --color-sand: #f3eee5;
+  --color-line: #e3ddd2;
+  --color-muted: #5d5a54;
+  --color-navy: #2b3042;
 }
 
 html {
@@ -18,5 +26,9 @@ html {
 }
 
 body {
-  @apply bg-white font-sans text-ink antialiased;
+  @apply bg-cream font-sans text-ink antialiased;
+}
+
+section[id] {
+  scroll-margin-top: 88px;
 }
