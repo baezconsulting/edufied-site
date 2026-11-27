@@ -4,7 +4,7 @@
 
 export const hero = {
   title: 'Increase student performance and',
-  titleAccent: 'teacher satisfaction.',
+  titleAccent: 'empower every educator.',
   body: 'We empower educators with the tools and expertise they need to excel in today’s ever-evolving educational landscape.',
 }
 
