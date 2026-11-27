@@ -30,7 +30,7 @@ Secrets:
 
 Variables:
 - `RECAPTCHA_SITE_KEY` – reCAPTCHA v2 site key (public)
-- `CONTACT_FROM` – verified SendGrid sender, e.g. `Edufied Website <noreply@edufied.com>`
-- `CONTACT_TO` – where submissions go; separate several with commas
+- `CONTACT_FROM` – optional, verified SendGrid sender (default `noreply@edufied.com`)
+- `CONTACT_TO` – optional, where submissions go; separate several with commas (default `support@edufied.com`)
 
 Optional repo variable `FTP_SERVER_DIR` if the FTP login doesn't land in the site root (e.g. `/site1/`). Defaults to `./`.

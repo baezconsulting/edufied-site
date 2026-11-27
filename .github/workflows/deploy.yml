@@ -24,16 +24,16 @@ jobs:
 
       - run: npm run build
         env:
-          VITE_RECAPTCHA_SITE_KEY: ${{ vars.RECAPTCHA_SITE_KEY }}
+          VITE_RECAPTCHA_SITE_KEY: ${{ vars.RECAPTCHA_SITE_KEY || secrets.RECAPTCHA_SITE_KEY }}
 
       # Server-only settings for the contact form (api/contact.js). Written into the build,
       # never committed; api/web.config blocks downloading it.
       - name: Write contact form config
         env:
           SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
-          RECAPTCHA_SECRET: ${{ secrets.RECAPTCHA_SECRET_KEY }}
-          CONTACT_FROM: ${{ vars.CONTACT_FROM }}
-          CONTACT_TO: ${{ vars.CONTACT_TO }}
+          RECAPTCHA_SECRET: ${{ secrets.RECAPTCHA_SECRET_KEY || secrets.RECAPTCHA_SECRET }}
+          CONTACT_FROM: ${{ vars.CONTACT_FROM || 'noreply@edufied.com' }}
+          CONTACT_TO: ${{ vars.CONTACT_TO || 'support@edufied.com' }}
         run: |
           node -e '
             const c = { sendgridApiKey: process.env.SENDGRID_API_KEY, recaptchaSecret: process.env.RECAPTCHA_SECRET,
