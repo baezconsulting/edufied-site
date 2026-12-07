@@ -1,28 +1,20 @@
 import { motion } from 'motion/react'
 import { hero } from '../site.js'
 
-const petals = ['#515BA7', '#1C9BD6', '#8CD6EB', '#FFC517', '#F36B57', '#C03F98']
-
-// The six logo petals, arranged as a flower.
+// The Edufied logo flower.
 function Flower() {
   return (
-    <div aria-hidden="true" className="relative mx-auto aspect-square w-full max-w-[400px]">
-      {petals.map((color, i) => (
-        <motion.div
-          key={color}
-          className="absolute top-1/2 left-1/2 h-[46%] w-[28%] origin-bottom"
-          style={{
-            background: color,
-            borderRadius: '50% 50% 50% 50% / 62% 62% 38% 38%',
-            translate: '-50% -100%',
-            mixBlendMode: 'multiply',
-          }}
-          initial={{ rotate: i * 60 - 30, opacity: 0, scale: 0.6 }}
-          animate={{ rotate: i * 60, opacity: 0.92, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.1 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
-        />
-      ))}
-    </div>
+    <motion.img
+      src="/edufied-mark.png"
+      alt=""
+      aria-hidden="true"
+      width="900"
+      height="900"
+      className="mx-auto aspect-square w-full max-w-[400px]"
+      initial={{ opacity: 0, scale: 0.6, rotate: -30 }}
+      animate={{ opacity: 1, scale: 1, rotate: 0 }}
+      transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+    />
   )
 }
 
