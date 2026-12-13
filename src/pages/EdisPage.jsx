@@ -10,7 +10,7 @@ export default function EdisPage() {
             ← All products
           </a>
           <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
-            <img src="/edis-mark.svg" alt="" className="h-12 w-auto" />
+            <img src="/edis-mark.png" alt="" className="h-12 w-auto" />
             <span className="text-sm font-bold tracking-[0.14em] text-blue-dark uppercase">EDIS</span>
             <span className="rounded-full bg-blue px-4 py-1.5 text-sm font-semibold text-white">{edis.label}</span>
           </div>

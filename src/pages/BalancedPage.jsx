@@ -77,7 +77,7 @@ export default function BalancedPage() {
 
       <section className="px-6 pb-20">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-8 rounded-[2rem] bg-[#eaf5fb] p-8 sm:p-10">
-          <img src="/edis-mark.svg" alt="" className="h-16 w-auto" />
+          <img src="/edis-mark.png" alt="" className="h-16 w-auto" />
           <div className="min-w-0 flex-[1_1_480px]">
             <h2 className="font-serif text-3xl font-medium">{balanced.poweredTitle}</h2>
             <p className="mt-3 text-lg leading-relaxed text-[#4a5560]">{balanced.powered}</p>

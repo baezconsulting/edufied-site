@@ -22,7 +22,7 @@ export default function ProductCards() {
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           <article className={`${cardBase} border-blue`}>
             <div className="flex flex-wrap items-center gap-3">
-              <img src="/edis-mark.svg" alt="" className="h-10 w-auto" />
+              <img src="/edis-mark.png" alt="" className="h-10 w-auto" />
               <h3 className="font-serif text-3xl font-medium">EDIS</h3>
               <span className="rounded-full bg-blue px-3 py-1 text-xs font-semibold text-white">{edis.label}</span>
             </div>
